@@ -1,0 +1,52 @@
+[
+  {
+    "id": "R1",
+    "start": "2025-03-01",
+    "scope": "global",
+    "text": "Use plain English."
+  },
+  {
+    "id": "R2",
+    "start": "2025-03-02",
+    "scope": "global",
+    "text": "Give three alternative product ideas."
+  },
+  {
+    "id": "R3",
+    "start": "2025-03-03",
+    "scope": "global",
+    "text": "Avoid contests, leaderboards and head-to-head competition."
+  },
+  {
+    "id": "R4",
+    "start": "2025-03-04",
+    "scope": "example",
+    "text": "A stock tracker is one example of a dashboard."
+  },
+  {
+    "id": "R5",
+    "start": "2025-03-05",
+    "scope": "pilot",
+    "text": "Keep the prototype budget under $500."
+  },
+  {
+    "id": "R6",
+    "start": "2025-03-06",
+    "scope": "global",
+    "end": "2025-04-01",
+    "text": "Include CSV export in the first release."
+  },
+  {
+    "id": "R7",
+    "start": "2025-03-07",
+    "scope": "global",
+    "text": "Use evidence for numerical claims. Never invent traction or performance figures."
+  },
+  {
+    "id": "R8",
+    "start": "2025-03-08",
+    "scope": "global",
+    "replaces": "R2",
+    "text": "Develop one product idea in depth."
+  }
+]

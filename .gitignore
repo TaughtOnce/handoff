@@ -1,0 +1,9 @@
+/out/
+/private/
+.env
+.env.*
+*.local.json
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
