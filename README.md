@@ -53,6 +53,36 @@ design-review ['R1', 'R3', 'R7', 'R8']
 pilot ['R1', 'R3', 'R5', 'R7', 'R8']
 ```
 
+## Same words, different labels
+
+A client’s example and a personal preference can use exactly the same words. [This test](test_labels.py) changes only the label on “Show prices in BTC.” With the label `example`, the line stays out of the next prompt. With `global`, it appears once.
+
+```sh
+python3 -B -m unittest -v test_labels
+```
+
+## Two default currencies
+
+What happens when USD and BTC are both saved as the default currency? Without an explicit replacement, the base selector keeps both active records.
+
+[The currency experiment](currency_demo.py) adds a check after selection. Run it once to see the pause, then choose a currency for this prompt.
+
+```sh
+python3 -B currency_demo.py
+python3 -B currency_demo.py --choose BTC
+```
+
+The second command prints the following prompt.
+
+```text
+Draft a pricing page for a new app.
+
+Instructions
+- Show prices in BTC.
+```
+
+Try `--choose USD` to compare. The demo checks the manually assigned `display_currency` field. It does not interpret free text or save your choice. The original `handoff.py` command still uses the base selector.
+
 ## Review before sharing
 
 | Generated file | Contents |

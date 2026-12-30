@@ -1,5 +1,17 @@
 # Project updates
 
+## Unreleased · Two default currencies
+
+What if the previous instruction is still valid? The base selector keeps both “Show prices in USD” and “Show prices in BTC” in a pricing brief when neither replaces the other. [A separate experiment](README.md#two-default-currencies) pauses for a choice. It checks only manually labeled currency values. The choice applies to one prompt.
+
+[Tests](test_currency_demo.py) cover expiry, replacement, input order, repeated values and retention of unrelated preferences. The original selector is unchanged.
+
+## Unreleased · Same words, different labels
+
+We tested “Show prices in BTC” twice with the same date and task. It stayed out of the prompt as an example and appeared once as a global preference. The user supplies the label.
+
+[Run the comparison](README.md#same-words-different-labels) · [Inspect the test](test_labels.py)
+
 ## 0.1.0 · First local prototype
 
 **Can a writing preference survive a project change without bringing the old budget along?**
