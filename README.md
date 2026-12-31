@@ -2,13 +2,72 @@
 
 # Handoff
 
-Which instructions should follow you into a new AI tool?
+**Choose which instructions travel into your next AI chat.**
 
-“Use plain English” is a writing preference. “Keep the prototype budget under $500” was a constraint on one pilot. Copying an entire chat into the next tool would carry both forward.
+You’re preparing an $8,000 proposal. Both the client and your team need the price. Only your team needs the $6,500 delivery cost. How do you switch readers without copying an internal note into the client’s prompt?
 
-Handoff turns a manually labeled history into a short, readable brief. You can check the result before pasting it into another tool.
+Handoff builds a plain-text prompt or a JSON brief from notes you label by project and date. It runs locally with Python 3.9 or later and the standard library. All examples are fictional. You can inspect the output here without connecting an AI account.
 
-[Project updates](CHANGELOG.md) · [Example history](records.json) · [Tests](test_handoff.py)
+[Project updates](CHANGELOG.md) · [Example tasks](examples.json) · [Tests](test_examples.py)
+
+## One brief, two audiences
+
+Run these commands from the repository folder. Both read the same proposal. The audience determines which instruction goes with it.
+
+```sh
+python3 -B examples.py proposal client
+python3 -B examples.py proposal internal
+```
+
+**Client prompt**
+
+```text
+Summarize a four-week website redesign. The base price is $8,000. Adding a second language costs $1,200.
+
+Instructions
+- List the base price and the optional work separately.
+- Close with one question asking whether to include the second language.
+```
+
+**Internal prompt**
+
+```text
+Summarize a four-week website redesign. The base price is $8,000. Adding a second language costs $1,200.
+
+Instructions
+- List the base price and the optional work separately.
+- Compare the base price with our $6,500 delivery cost. Calculate the gross margin.
+```
+
+The cost appears only in the internal instruction. If you type the cost into the shared task, both readers get it. Handoff follows the labels you supply and cannot detect sensitive text.
+
+## Try another audience
+
+| Example | First audience | Second audience |
+| --- | --- | --- |
+| Token unlock | Research asks for the calculation against circulating supply. | Community asks who receives the tokens. |
+| Release notes | Customers get an explanation of duplicate invoice prevention. | Developers get steps to test payment retries. |
+| Client proposal | The client decides whether to add a language. | The team checks gross margin against delivery cost. |
+
+```sh
+python3 -B examples.py unlock research
+python3 -B examples.py unlock community
+python3 -B examples.py release customers
+python3 -B examples.py release developers
+```
+
+The commands produce instructions for an AI tool. They do not fetch market data, send a message or call a model.
+
+### Inspect the output
+
+```sh
+python3 -B examples.py proposal client --format json
+python3 -B examples.py proposal client --format audit
+```
+
+The JSON brief contains only `task` and `instructions`. The audit lists IDs and the reasons for exclusions, plus context such as the audience and date. In the proposal, R1 is shared, R2 is the client instruction and R3 is the internal instruction. The audit calls a rule for a different audience `other task`. The examples reuse the two existing project scopes, `design-review` and `pilot`, as internal identifiers.
+
+`examples.py` prints the requested output and leaves the files in `out/` untouched. Review anything you plan to paste elsewhere.
 
 ## Run the example
 
@@ -34,24 +93,34 @@ The example evaluates eight fictional records for a design review on April 1, 20
 
 ## Change the project
 
-Compare the results at the same date. The pilot should get R5 back.
+Replay the eight notes at either side of the CSV rule’s end date. Change only the project to see the $500 budget move in and out of the prompt.
 
 ```sh
-python3 -B - <<'PY'
+python3 -B examples.py history design-review --as-of 2025-03-31
+python3 -B examples.py history pilot --as-of 2025-03-31
+python3 -B examples.py history design-review --as-of 2025-04-01 --format audit
+python3 -B examples.py history pilot --as-of 2025-04-01 --format json
+```
+
+| Project | March 31, 2025 | April 1, 2025 |
+| --- | --- | --- |
+| Design review | 5 kept, including CSV export | 4 kept |
+| Pilot | 6 kept, including CSV export and the budget | 5 kept, including the budget |
+
+### Use the selector from Python
+
+```python
 import json
-from handoff import DAY, ROOT, select
+from handoff import ROOT, build
 
 records = json.loads((ROOT / "records.json").read_text(encoding="utf-8"))
-for project in ("design-review", "pilot"):
-    keep, _ = select(records, project, DAY)
-    print(project, keep)
-PY
+brief, prompt, baseline, audit = build(
+    records, task="Plan the prototype.", target="pilot", day="2025-03-31"
+)
+print(prompt)
 ```
 
-```text
-design-review ['R1', 'R3', 'R7', 'R8']
-pilot ['R1', 'R3', 'R5', 'R7', 'R8']
-```
+The baseline contains every note, including the instructions omitted from the prompt. Keep it local.
 
 ## Same words, different labels
 
@@ -84,6 +153,8 @@ Instructions
 Try `--choose USD` to compare. The demo checks the manually assigned `display_currency` field. It does not interpret free text or save your choice. The original `handoff.py` command still uses the base selector.
 
 ## Review before sharing
+
+The original `python3 -B handoff.py` command writes four files.
 
 | Generated file | Contents |
 | --- | --- |

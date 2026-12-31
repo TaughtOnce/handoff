@@ -9,9 +9,18 @@ TARGET = "design-review"
 DAY = "2025-04-01"
 
 
+def calendar_day(value):
+    """Use the same YYYY-MM-DD format on every supported Python version."""
+    if isinstance(value, str):
+        parsed = date.fromisoformat(value)
+        if parsed.isoformat() == value:
+            return parsed
+    raise ValueError("Use a valid date in YYYY-MM-DD form.")
+
+
 def select(records, target, day):
     """Return eligible IDs and separate local audit reasons, in input order."""
-    now = date.fromisoformat(day)
+    now = calendar_day(day)
     if target not in {"pilot", "design-review"}:
         raise ValueError("Unknown task")
 
@@ -21,8 +30,8 @@ def select(records, target, day):
         key, scope = r["id"], r["scope"]
         if key in known or scope not in {"global", "example", "pilot", "design-review"}:
             raise ValueError("Duplicate ID or unknown scope")
-        start = date.fromisoformat(r["start"])
-        end = date.fromisoformat(r["end"]) if "end" in r else date.max
+        start = calendar_day(r["start"])
+        end = calendar_day(r["end"]) if "end" in r else date.max
         if end <= start:
             raise ValueError("Empty validity period")
         if "replaces" in r:
@@ -54,13 +63,17 @@ def render(task, rules):
     return task + "\n\nInstructions\n" + "".join("- " + rule + "\n" for rule in rules)
 
 
-def build(records):
-    keep, skip = select(records, TARGET, DAY)
+def build(records, *, task=TASK, target=TARGET, day=DAY):
+    """Build a brief for one context. The baseline and audit are local only."""
+    if not isinstance(task, str) or not task.strip():
+        raise ValueError("The task must contain text")
+    records = list(records)
+    keep, skip = select(records, target, day)
     text = {r["id"]: r["text"] for r in records}
     rules = [text[key] for key in keep]
-    brief = {"task": TASK, "instructions": rules}
-    audit = {"task_id": TARGET, "as_of": DAY, "copy_all": list(text), "included": keep, "excluded": skip}
-    return brief, render(TASK, rules), render(TASK, text.values()), audit
+    brief = {"task": task, "instructions": rules}
+    audit = {"task_id": target, "as_of": day, "copy_all": list(text), "included": keep, "excluded": skip}
+    return brief, render(task, rules), render(task, text.values()), audit
 
 
 def main():

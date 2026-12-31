@@ -1,0 +1,44 @@
+{
+  "unlock": {
+    "task": "Draft a brief about a token unlock. On May 15, early contributors receive 2 million tokens. Circulating supply before the unlock is 50 million.",
+    "shared": "Separate facts from assumptions. Avoid price predictions.",
+    "audiences": {
+      "research": {
+        "scope": "design-review",
+        "text": "Calculate the unlock as a percentage of circulating supply. Show the calculation."
+      },
+      "community": {
+        "scope": "pilot",
+        "text": "Explain what an unlock means and who receives the tokens in plain English."
+      }
+    }
+  },
+  "release": {
+    "task": "Write release notes for version 2.4. Retrying a payment within 24 hours with the same request ID now returns the original invoice.",
+    "shared": "Start with the change and keep the note under 100 words.",
+    "audiences": {
+      "customers": {
+        "scope": "design-review",
+        "text": "Explain how this prevents duplicate invoices. Skip implementation details."
+      },
+      "developers": {
+        "scope": "pilot",
+        "text": "Give a two-step test that retries the same request and compares both invoice IDs."
+      }
+    }
+  },
+  "proposal": {
+    "task": "Summarize a four-week website redesign. The base price is $8,000. Adding a second language costs $1,200.",
+    "shared": "List the base price and the optional work separately.",
+    "audiences": {
+      "client": {
+        "scope": "design-review",
+        "text": "Close with one question asking whether to include the second language."
+      },
+      "internal": {
+        "scope": "pilot",
+        "text": "Compare the base price with our $6,500 delivery cost. Calculate the gross margin."
+      }
+    }
+  }
+}

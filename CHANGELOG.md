@@ -1,5 +1,17 @@
 # Project updates
 
+## Unreleased · One brief, two audiences
+
+**Can a team reuse a client proposal without passing its delivery cost to the client?**
+
+The [new examples](README.md#one-brief-two-audiences) pair three tasks with two audiences each. In the proposal, the $6,500 cost belongs to an internal instruction. The client receives the same base price and optional work, with a question about adding a second language. The shared task goes to both audiences.
+
+Run `python3 -B examples.py proposal client` and compare it with `python3 -B examples.py proposal internal`. Add `--format json` for the selected brief or `--format audit` for the local decision log. The command does not write files.
+
+[Replay the eight-note history](README.md#change-the-project) for a chosen project and date. In Python, `build` now accepts optional `task`, `target` and `day` keyword arguments and can read a one-pass iterator. Use `YYYY-MM-DD` for all dates. The existing defaults and output files are unchanged.
+
+[Tests](test_examples.py) cover all six audience prompts, the four project and date combinations, rejected inputs and the separation of exported and excluded text.
+
 ## Unreleased · Two default currencies
 
 What if the previous instruction is still valid? The base selector keeps both “Show prices in USD” and “Show prices in BTC” in a pricing brief when neither replaces the other. [A separate experiment](README.md#two-default-currencies) pauses for a choice. It checks only manually labeled currency values. The choice applies to one prompt.
