@@ -1,19 +1,23 @@
 {
-  "unlock": {
-    "task": "Draft a brief about a token unlock. On May 15, early contributors receive 2 million tokens. Circulating supply before the unlock is 50 million.",
-    "shared": "Separate facts from assumptions. Avoid price predictions.",
+  "proposal": {
+    "name": "Client proposal",
+    "short": "Proposals",
+    "task": "Summarize a four-week website redesign. The base price is $8,000. Adding a second language costs $1,200.",
+    "shared": "List the base price and the optional work separately.",
     "audiences": {
-      "research": {
+      "client": {
         "scope": "design-review",
-        "text": "Calculate the unlock as a percentage of circulating supply. Show the calculation."
+        "text": "Close with one question asking whether to include the second language."
       },
-      "community": {
+      "internal": {
         "scope": "pilot",
-        "text": "Explain what an unlock means and who receives the tokens in plain English."
+        "text": "Compare the base price with our $6,500 delivery cost. Calculate the gross margin."
       }
     }
   },
   "release": {
+    "name": "Release notes",
+    "short": "Releases",
     "task": "Write release notes for version 2.4. Retrying a payment within 24 hours with the same request ID now returns the original invoice.",
     "shared": "Start with the change and keep the note under 100 words.",
     "audiences": {
@@ -27,17 +31,19 @@
       }
     }
   },
-  "proposal": {
-    "task": "Summarize a four-week website redesign. The base price is $8,000. Adding a second language costs $1,200.",
-    "shared": "List the base price and the optional work separately.",
+  "support": {
+    "name": "Support update",
+    "short": "Support",
+    "task": "Write a support update. A file export has shown 80% progress for 15 minutes.",
+    "shared": "Describe the symptom without guessing the cause.",
     "audiences": {
-      "client": {
+      "customer": {
         "scope": "design-review",
-        "text": "Close with one question asking whether to include the second language."
+        "text": "Acknowledge the delay and explain that we are checking the export."
       },
-      "internal": {
+      "engineer": {
         "scope": "pilot",
-        "text": "Compare the base price with our $6,500 delivery cost. Calculate the gross margin."
+        "text": "Check job EXP-17 and compare its last event with the progress shown in the browser."
       }
     }
   }

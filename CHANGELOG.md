@@ -1,5 +1,11 @@
 # Project updates
 
+## Unreleased · Support update
+
+In the [support example](README.md#try-another-audience), a fictional export has shown 80% progress for 15 minutes. Both prompts describe the delay without guessing the cause. Only the engineer’s prompt includes job ID EXP-17.
+
+Compare `python3 -B examples.py support customer` with `python3 -B examples.py support engineer`. The [tests](test_examples.py) check for the job ID in the engineer’s prompt and JSON brief, and verify that it stays out of customer exports and both audit logs.
+
 ## Unreleased · One brief, two audiences
 
 **Can a team reuse a client proposal without passing its delivery cost to the client?**

@@ -25,11 +25,22 @@ def run(*args):
 
 
 class AudienceExamples(unittest.TestCase):
+    def test_examples_and_help_start_with_the_proposal(self):
+        self.assertEqual(list(CASES), ["proposal", "release", "support"])
+        with redirect_stdout(StringIO()) as output, self.assertRaises(SystemExit) as exit_status:
+            main(["--help"])
+        self.assertEqual(exit_status.exception.code, 0)
+        help_text = " ".join(output.getvalue().split())
+        self.assertIn("Support (customer / engineer)", help_text)
+        self.assertLess(help_text.index("Proposals"), help_text.index("Releases"))
+        self.assertLess(help_text.index("Releases"), help_text.index("Support"))
+        self.assertNotIn("unlock", help_text)
+
     def test_six_prompts_and_json_exports(self):
         for name, first, second in (
-            ("unlock", "research", "community"),
-            ("release", "customers", "developers"),
             ("proposal", "client", "internal"),
+            ("release", "customers", "developers"),
+            ("support", "customer", "engineer"),
         ):
             case = CASES[name]
             for audience, other, kept in ((first, second, "R2"), (second, first, "R3")):
@@ -55,6 +66,16 @@ class AudienceExamples(unittest.TestCase):
                 private = run("proposal", "internal", "--format", fmt)
                 self.assertEqual("$6,500" in private, fmt != "audit")
 
+    def test_support_job_id_is_for_engineers_only(self):
+        for fmt in ("prompt", "json", "audit"):
+            with self.subTest(fmt=fmt):
+                customer = run("support", "customer", "--format", fmt)
+                engineer = run("support", "engineer", "--format", fmt)
+                self.assertNotIn("EXP-17", customer)
+                self.assertEqual("EXP-17" in engineer, fmt != "audit")
+                for output in (customer, engineer):
+                    self.assertEqual("80% progress for 15 minutes" in output, fmt != "audit")
+
     def test_reordering_the_audiences_does_not_reassign_rules(self):
         case = deepcopy(CASES["proposal"])
         case["audiences"] = dict(reversed(list(case["audiences"].items())))
@@ -68,13 +89,23 @@ class AudienceExamples(unittest.TestCase):
                 audience_brief(case, "client")
 
     def test_wrong_audience_or_bad_date_emits_no_brief(self):
-        for args in [("proposal", "community"), ("unlock",), ("history", "pilot", "--as-of", "2025-02-29"),
+        for args in [("proposal", "engineer"), ("support",), ("history", "pilot", "--as-of", "2025-02-29"),
                      ("history", "pilot", "--as-of", "20250401"), ("history", "pilot", "--as-of", "2025-W14-2")]:
             with self.subTest(args=args), redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()):
                 with self.assertRaises(SystemExit) as error:
                     main(args)
                 self.assertEqual(error.exception.code, 2)
                 self.assertEqual(out.getvalue(), "")
+
+    def test_retired_command_gives_migration_help_without_a_brief(self):
+        for args in [("unlock",), ("unlock", "research", "--format", "json"), ("unlock", "community")]:
+            with self.subTest(args=args), redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+                with self.assertRaises(SystemExit) as error:
+                    main(args)
+                self.assertEqual(error.exception.code, 2)
+                self.assertEqual(out.getvalue(), "")
+                self.assertIn("support customer", err.getvalue())
+                self.assertIn("support engineer", err.getvalue())
 
     def test_history_across_projects_and_dates(self):
         for project, day, ids in (

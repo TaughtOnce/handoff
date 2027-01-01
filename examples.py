@@ -40,13 +40,19 @@ def main(argv=None):
                         help="Print one artifact. Keep the audit local.")
     commands = parser.add_subparsers(dest="case", required=True)
     for key, example in examples.items():
+        readers = " / ".join(example["audiences"])
         cmd = commands.add_parser(key, parents=[output], allow_abbrev=False,
-                                  help=" / ".join(example["audiences"]))
+                                  help=f"{example['short']} ({readers})", description=example["name"])
         cmd.add_argument("audience", choices=tuple(example["audiences"]))
     history = commands.add_parser("history", parents=[output], allow_abbrev=False,
                                   help="Replay the eight-note example at a given date.")
     history.add_argument("project", choices=("design-review", "pilot"))
     history.add_argument("--as-of", default=DAY, type=date_argument, metavar="YYYY-MM-DD")
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == "unlock":
+        parser.error("The 'unlock' example has been retired. Try 'python3 -B examples.py support customer' "
+                     "or 'python3 -B examples.py support engineer'.")
     args = parser.parse_args(argv)
 
     if args.case == "history":

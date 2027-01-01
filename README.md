@@ -6,9 +6,9 @@
 
 You’re preparing an $8,000 proposal. Both the client and your team need the price. Only your team needs the $6,500 delivery cost. How do you switch readers without copying an internal note into the client’s prompt?
 
-Handoff builds a plain-text prompt or a JSON brief from notes you label by project and date. It runs locally with Python 3.9 or later and the standard library. All examples are fictional. You can inspect the output here without connecting an AI account.
+Handoff builds a plain-text prompt or a JSON brief from notes you label by audience, project and date. It runs locally with Python 3.9 or later and the standard library. All examples are fictional. You can inspect the output here without connecting an AI account.
 
-[Project updates](CHANGELOG.md) · [Example tasks](examples.json) · [Tests](test_examples.py)
+[TaughtOnce](https://taughtonce.xyz/) · [Client proposal](https://taughtonce.xyz/?template=proposal&audience=client#examples) · [Project updates](CHANGELOG.md) · [Example tasks](examples.json) · [Tests](test_examples.py)
 
 ## One brief, two audiences
 
@@ -45,18 +45,18 @@ The cost appears only in the internal instruction. If you type the cost into the
 
 | Example | First audience | Second audience |
 | --- | --- | --- |
-| Token unlock | Research asks for the calculation against circulating supply. | Community asks who receives the tokens. |
-| Release notes | Customers get an explanation of duplicate invoice prevention. | Developers get steps to test payment retries. |
 | Client proposal | The client decides whether to add a language. | The team checks gross margin against delivery cost. |
+| Release notes | Customers learn how retries avoid duplicate invoices. | Developers get steps to test payment retries. |
+| Support update | The customer hears that the team is checking the delayed export. | The engineer compares job EXP-17 with the progress shown in the browser. |
 
 ```sh
-python3 -B examples.py unlock research
-python3 -B examples.py unlock community
 python3 -B examples.py release customers
 python3 -B examples.py release developers
+python3 -B examples.py support customer
+python3 -B examples.py support engineer
 ```
 
-The commands produce instructions for an AI tool. They do not fetch market data, send a message or call a model.
+In the support example, both prompts describe a file export stuck at 80% for 15 minutes. Only the engineer’s prompt includes the job ID. The commands print instructions for an AI tool. They do not look up the job, send a message or call a model.
 
 ### Inspect the output
 
